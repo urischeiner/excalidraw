@@ -269,6 +269,7 @@ export const Toolbar = ({
         )}
 
         <HandToolButton {...toolProps} hideKeyBinding />
+        <EraserToolButton {...toolProps} />
         {isCompactStylesPanel ? (
           <SelectionToolPopover {...toolProps} setAppState={setAppState} />
         ) : appState.preferredSelectionTool.type === "lasso" ? (
@@ -276,7 +277,6 @@ export const Toolbar = ({
         ) : (
           <SelectionToolButton {...toolProps} />
         )}
-        <EraserToolButton {...toolProps} />
         <RectangleToolButton {...toolProps} />
         <DiamondToolButton {...toolProps} />
         <EllipseToolButton {...toolProps} />

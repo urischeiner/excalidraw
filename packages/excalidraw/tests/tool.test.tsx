@@ -17,17 +17,17 @@ import { act, fireEvent, GlobalTestState, render } from "./test-utils";
 
 import type { AppClassProperties, ExcalidrawImperativeAPI } from "../types";
 
-it("groups Hand, Selection, and Eraser before the drawing tools", async () => {
+it("puts Eraser between Hand and Selection in the main toolbar", async () => {
   const { getAllByTestId } = await render(<Excalidraw />);
 
   const tools = getAllByTestId(
-    /^toolbar-(hand|selection|eraser|rectangle|diamond|ellipse|arrow|line|freedraw|text|image)$/,
+    /^toolbar-(hand|eraser|selection|rectangle|diamond|ellipse|arrow|line|freedraw|text|image)$/,
   );
 
   expect(tools.map((tool) => tool.dataset.testid)).toEqual([
     "toolbar-hand",
-    "toolbar-selection",
     "toolbar-eraser",
+    "toolbar-selection",
     "toolbar-rectangle",
     "toolbar-diamond",
     "toolbar-ellipse",
