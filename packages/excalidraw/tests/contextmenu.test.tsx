@@ -98,6 +98,9 @@ describe("contextMenu element", () => {
     ];
 
     expect(contextMenu).not.toBeNull();
+    expect(
+      contextMenu?.querySelector('li[data-testid="duplicateSelection"]'),
+    ).toBeNull();
     expectedShortcutNames.forEach((shortcutName) => {
       expect(
         contextMenu?.querySelector(`li[data-testid="${shortcutName}"]`),
@@ -116,36 +119,33 @@ describe("contextMenu element", () => {
       clientY: 3,
     });
     const contextMenu = UI.queryContextMenu();
-    const contextMenuOptions =
-      contextMenu?.querySelectorAll(".context-menu li");
     const expectedContextMenuItems: ActionName[] = [
       "cut",
       "copy",
       "paste",
+      "duplicateSelection",
       "wrapSelectionInFrame",
       "copyStyles",
       "pasteStyles",
-      "deleteSelectedElements",
       "addToLibrary",
-      "flipHorizontal",
-      "flipVertical",
       "sendBackward",
       "bringForward",
       "sendToBack",
       "bringToFront",
-      "duplicateSelection",
+      "flipHorizontal",
+      "flipVertical",
       "hyperlink",
       "copyElementLink",
       "toggleElementLock",
+      "deleteSelectedElements",
     ];
 
     expect(contextMenu).not.toBeNull();
-    expect(contextMenuOptions?.length).toBe(expectedContextMenuItems.length);
-    expectedContextMenuItems.forEach((item) => {
-      expect(
-        contextMenu?.querySelector(`li[data-testid="${item}"]`),
-      ).not.toBeNull();
-    });
+    expect(
+      Array.from(contextMenu!.querySelectorAll("li"), (item) =>
+        item.getAttribute("data-testid"),
+      ),
+    ).toEqual(expectedContextMenuItems);
   });
 
   it("shows context menu for element", () => {
