@@ -17,6 +17,28 @@ import { act, fireEvent, GlobalTestState, render } from "./test-utils";
 
 import type { AppClassProperties, ExcalidrawImperativeAPI } from "../types";
 
+it("puts Eraser between Hand and Selection in the main toolbar", async () => {
+  const { getAllByTestId } = await render(<Excalidraw />);
+
+  const tools = getAllByTestId(
+    /^toolbar-(hand|eraser|selection|rectangle|diamond|ellipse|arrow|line|freedraw|text|image)$/,
+  );
+
+  expect(tools.map((tool) => tool.dataset.testid)).toEqual([
+    "toolbar-hand",
+    "toolbar-eraser",
+    "toolbar-selection",
+    "toolbar-rectangle",
+    "toolbar-diamond",
+    "toolbar-ellipse",
+    "toolbar-arrow",
+    "toolbar-line",
+    "toolbar-freedraw",
+    "toolbar-text",
+    "toolbar-image",
+  ]);
+});
+
 describe("setActiveTool()", () => {
   const h = window.h;
 

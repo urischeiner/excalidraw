@@ -269,6 +269,7 @@ export const Toolbar = ({
         )}
 
         <HandToolButton {...toolProps} hideKeyBinding />
+        <EraserToolButton {...toolProps} />
         {isCompactStylesPanel ? (
           <SelectionToolPopover {...toolProps} setAppState={setAppState} />
         ) : appState.preferredSelectionTool.type === "lasso" ? (
@@ -288,7 +289,6 @@ export const Toolbar = ({
         )}
         <TextToolButton {...toolProps} />
         {UIOptions.tools?.image !== false && <ImageToolButton {...toolProps} />}
-        <EraserToolButton {...toolProps} />
 
         <div
           className="App-toolbar__divider"
